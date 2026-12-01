@@ -7,6 +7,8 @@ public class CustomerOrder {
     private final int quantity;
     private final String customerName;
     private OrderStatus status;
+    public static final String PRODUCT_A = "Laptop";
+    public static final String PRODUCT_B = "Blood Pressure Monitor";
 
     public CustomerOrder(int orderId, int customerId,
             String customerName, String productName, int quantity) {
@@ -24,8 +26,8 @@ public class CustomerOrder {
             );
         }
         String normalizedProductName = productName.trim();
-        if (!normalizedProductName.equals("Product A")
-                && !normalizedProductName.equals("Product B")) {
+        if (!normalizedProductName.equals(PRODUCT_A)
+                && !normalizedProductName.equals(PRODUCT_B)) {
             throw new IllegalArgumentException(
                     "Product not available."
             );

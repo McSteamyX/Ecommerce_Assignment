@@ -17,8 +17,8 @@ public class InventoryManager {
         inventory = new HashMap<>();
         reservations = new HashMap<>();
 
-        inventory.put("Product A", productAStock);
-        inventory.put("Product B", productBStock);
+        inventory.put(CustomerOrder.PRODUCT_A, productAStock);
+        inventory.put(CustomerOrder.PRODUCT_B, productBStock);
     }
     private enum ReservationStatus {
         RESERVED,

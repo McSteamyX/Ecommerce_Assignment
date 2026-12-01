@@ -147,10 +147,10 @@ public class Main {
         reportLines.add("Cancelled:           " + cancelled);
         reportLines.add("Delivery failed:     " + deliveryFailed);
         reportLines.add("Not finished:        " + other);
-        reportLines.add("Remaining Product A: "
-                + inventory.getAvailableStock("Product A"));
-        reportLines.add("Remaining Product B: "
-                + inventory.getAvailableStock("Product B"));
+        reportLines.add("Remaining " + CustomerOrder.PRODUCT_A + "s: " 
+                + inventory.getAvailableStock(CustomerOrder.PRODUCT_A));
+        reportLines.add("Remaining " + CustomerOrder.PRODUCT_B + "s: "
+                + inventory.getAvailableStock(CustomerOrder.PRODUCT_B));
         reportLines.add("Vehicle utilization (trips):");
         for (int vehicleId = 1; vehicleId <= delivery.getVehicleCount(); vehicleId++) {
             reportLines.add("  Vehicle " + vehicleId + ": "
@@ -223,7 +223,7 @@ public class Main {
         List<CustomerOrder> orders = new ArrayList<>(ORDER_COUNT);
         for (int i = 0; i < ORDER_COUNT; i++) {
             String productName = random.nextBoolean()
-                    ? "Product A" : "Product B";
+                    ? CustomerOrder.PRODUCT_A : CustomerOrder.PRODUCT_B;
             int quantity = random.nextInt(3) + 1;
             orders.add(new CustomerOrder(
                     i + 1,
